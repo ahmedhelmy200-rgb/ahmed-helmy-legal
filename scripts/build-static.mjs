@@ -37,7 +37,7 @@ for (const page of publicPages) {
   }
   const cleanPath = page === 'index.html' ? '' : page;
   if (!/<link\s+rel="canonical"/i.test(html)) {
-    const link = `<link rel="canonical" href="https://ahmed-helmy-legal.vercel.app/${cleanPath}">`;
+    const link = `<link rel="canonical" href="https://ahmed-helmy-legal-bowy.vercel.app/${cleanPath}">`;
     html = html.replace(/<\/head>/i, `  ${link}\n</head>`);
   }
   // Link essential visitor information across the legacy static pages.
