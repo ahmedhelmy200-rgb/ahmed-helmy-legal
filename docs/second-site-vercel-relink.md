@@ -34,3 +34,15 @@
 5. Deployments → Redeploy لآخر نشر، أو ادفع أي commit جديد إلى `main`،
    ثم تحقق من https://ahmed-helmy-legal.vercel.app/ ومن صفحة الانتشار أعلاه.
 6. ملحوظة: مشروعان مرتبطان بالمستودع نفسه أمر طبيعي في Vercel؛ سيبقى bowy كما هو.
+
+## محاولة نشر مباشر على مشروع النسخة الثانية (2026-12-24)
+- جُرّب نشر المستودع الصحيح مباشرة على مشروع `ahmed-helmy-legal` (production، commit fa79661)
+  مرتين، وبعد ضبط Framework المشروع من Vite إلى بدون إطار مع build/output مطابقين لـ`vercel.json`.
+- النتيجة في المرتين: ERROR فوري `BUILD_FAILED / Resource provisioning failed`
+  (dpl_DwZPnUewrR67nSRc3KfCmfmYXJXJ ثم dpl_Em2A3XawZcdWLLZpzP1zQGbRFgCi)،
+  وهو نفس فشل نشرات HELM-PORTAL على هذا المشروع، أي أن العطل في تجهيز موارد المشروع نفسه
+  لدى Vercel لا في الكود. النطاق بقي على محتواه المجمد ولم يُحذف شيء.
+- لذلك تبقى الخطوة اليدوية أعلاه (فصل HELM-PORTAL وربط المستودع الصحيح من لوحة Vercel)
+  هي المسار، وإن استمر `Resource provisioning failed` بعد إعادة الربط فالمشروع يحتاج
+  مراجعة دعم Vercel أو إنشاء مشروع جديد وربط النطاق به يدوياً من اللوحة (دون حذف القديم
+  حتى يثبت الجديد).
