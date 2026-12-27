@@ -3,13 +3,14 @@ import { existsSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'node
 const publicPages = [
   'index.html', 'about.html', 'services.html', 'library.html',
   'uae-law.html', 'contact.html', 'privacy.html', 'terms.html',
+  'dubai.html', 'ajman.html',
   'guides/debt-evidence.html', 'guides/contract-dispute.html'
 ];
 for (const path of ['index.html', 'assets', 'ads.txt']) {
   if (!existsSync(path)) throw new Error(`Missing required static site item: ${path}`);
 }
 const staticPaths = [
-  ...publicPages.slice(0, 8),
+  ...publicPages.filter((page) => !page.includes('guides/')),
   'guides', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'ads.txt', '404.html',
   'googleaf55dd9893af2a58.html', 'assets'
 ];
@@ -32,6 +33,9 @@ for (const page of publicPages) {
   if (!/<\/head>/i.test(html) || !/<\/body>/i.test(html)) {
     throw new Error(`Invalid HTML structure: ${page}`);
   }
+  if (html.includes('wa.me/9710')) throw new Error(`Broken WhatsApp link (leading zero): ${page}`);
+  if (!html.includes('https://helm-protal.vercel.app/')) throw new Error(`Missing HELM portal link: ${page}`);
+  if (!html.includes('wa.me/971542190900')) throw new Error(`Missing office WhatsApp link: ${page}`);
   if (adEligiblePages.has(page) && !html.includes(`client=${publisherId}`)) {
     html = html.replace(/<\/head>/i, `${adScript}\n</head>`);
   }
